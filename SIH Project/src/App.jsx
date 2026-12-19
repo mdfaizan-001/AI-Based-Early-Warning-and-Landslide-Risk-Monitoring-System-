@@ -7,6 +7,7 @@ import AnalyticsChart from './components/AnalyticsChart';
 import AlertsPanel from './components/AlertsPanel';
 import SettingsPanel from './components/SettingsPanel';
 import './App.css';
+
 function App() { 
   const [activeTab, setActiveTab] = useState('overview');
   return (
@@ -15,6 +16,7 @@ function App() {
       <div style={{ flex: 1, padding: '28px 36px', overflowX: 'hidden' }}>  
         <Navbar />    
         {activeTab === 'overview' && (
+      
           <>
             <MetricsGrid />
             <div style={{ 
@@ -24,18 +26,21 @@ function App() {
               marginTop: '10px',
               alignItems: 'stretch' 
             }}>
+              
               <MapComponent />
               <AlertsPanel />
             </div>
             <AnalyticsChart />
           </>
         )}
+        
         {activeTab === 'map' && (
           <div style={{ marginTop: '20px' }}>
             <h2 style={{ color: '#0f172a', marginBottom: '15px' }}>🗺️ Live GIS Slope Monitoring Map</h2>
             <MapComponent />
           </div>
         )}
+        
         {activeTab === 'alerts' && (
           <div style={{ marginTop: '20px' }}>
             <AlertsPanel />
@@ -50,6 +55,7 @@ function App() {
           <div style={{ marginTop: '20px' }}>
             <SettingsPanel />
           </div>
+      
         )}
       </div>
     </div>
